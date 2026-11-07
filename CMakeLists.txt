@@ -33,3 +33,9 @@ add_library(EmbeddedJSONSignature STATIC ${HEADERS} ${SRC} $<TARGET_OBJECTS:Embe
 target_link_libraries(EmbeddedJSONSignature PRIVATE unofficial-sodium::sodium)
 target_include_directories(EmbeddedJSONSignature PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")
 target_include_directories(EmbeddedJSONSignature PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src/mldsa") # ejsig_mldsa.h only
+target_compile_features(EmbeddedJSONSignature PUBLIC cxx_std_11)
+if (EMBEDDEDJSONSIGNATURE_VERIFY_ONLY)
+	# PUBLIC so EmbeddedJSONSignature.h leaves out the signing functions
+	target_compile_definitions(EmbeddedJSONSignature PUBLIC EMBEDDEDJSONSIGNATURE_VERIFY_ONLY)
+	target_compile_definitions(EmbeddedJSONSignature PRIVATE EJSIG_MLDSA_VERIFY_ONLY)
+endif()

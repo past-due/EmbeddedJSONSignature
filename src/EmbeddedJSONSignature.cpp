@@ -1,5 +1,5 @@
 /*
-	EmbeddedJSONSignature - v1.0
+	EmbeddedJSONSignature - v2.0
 
 	Copyright (c) 2020 past-due (https://github.com/past-due)
 
